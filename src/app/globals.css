@@ -1,0 +1,450 @@
+@import "tailwindcss";
+
+/* dark: utilities follow the .dark class set by the theme toggle (not the OS setting) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light is the default: warm cream page, warm near-black ink, one orange. */
+:root,
+.light {
+  --background: #fcfcf9;
+  --foreground: #26251d;
+  --foreground-strong: #26251d;
+  --grey: #545454;
+  --dark-grey: #f3f3ef;
+  --card-bg: #ffffff;
+  --section-bg: #f8f8f6;
+  --border: #ededed;
+  --border-light: #e0e0da;
+  --muted: #545454;
+  --muted-strong: #3d3c35;
+  --accent-dim: #8d8d86;
+  --accent: #ff4200;
+  --accent-soft: rgba(255, 66, 0, 0.14);
+  --hover-bg: #f8f8f1;
+  --hover-border: #cfcfc8;
+  --hover-text: #000000;
+  --pill-bg: #ededed;
+  --pill-hover: #e2e2dd;
+  --dark-section: #101010;
+  --selection-bg: rgba(255, 66, 0, 0.18);
+  --card-hover-shadow: rgba(20, 19, 14, 0.07);
+  --scrollbar-track: #fcfcf9;
+  --scrollbar-thumb: #d6d6cf;
+  --scrollbar-hover: #b9b9b1;
+}
+
+.dark {
+  --background: #12110d;
+  --foreground: #ecebe5;
+  --foreground-strong: #ffffff;
+  --grey: #b4b3ab;
+  --dark-grey: #1d1c17;
+  --card-bg: #191813;
+  --section-bg: #16150f;
+  --border: #2a2923;
+  --border-light: #3a3932;
+  --muted: #a8a79f;
+  --muted-strong: #bdbcb4;
+  --accent-dim: #85847c;
+  --accent: #ff5a1f;
+  --accent-soft: rgba(255, 90, 31, 0.18);
+  --hover-bg: #1d1c17;
+  --hover-border: #4a4943;
+  --hover-text: #ffffff;
+  --pill-bg: #25241e;
+  --pill-hover: #302f28;
+  --dark-section: #0a0a08;
+  --selection-bg: rgba(255, 90, 31, 0.3);
+  --card-hover-shadow: rgba(0, 0, 0, 0.35);
+  --scrollbar-track: #12110d;
+  --scrollbar-thumb: #3a3932;
+  --scrollbar-hover: #5a5952;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-grey: var(--grey);
+  --color-dark-grey: var(--dark-grey);
+  --color-card-bg: var(--card-bg);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+}
+
+/* Visible keyboard focus on every interactive control */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.btn-primary,
+.btn-dark,
+.btn-secondary,
+.btn-ghost {
+  min-height: 40px;
+}
+
+.icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Display type: tight serif, like the reference */
+.display {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* Plain backdrop for auth/onboarding */
+.blueprint-grid {
+  position: relative;
+  background-color: var(--background);
+}
+
+/* Cards */
+.wire-card {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  border-radius: 8px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wire-card:hover {
+  border-color: var(--border-light);
+  box-shadow: 0 10px 30px var(--card-hover-shadow);
+}
+
+.section-tint {
+  background: var(--section-bg);
+}
+
+.dashed-line {
+  border-top: 1px dashed var(--border-light);
+}
+
+/* Input focus */
+.glow-input {
+  border-radius: 8px;
+}
+
+.glow-input:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+/* Pill buttons */
+.btn-primary,
+.btn-dark,
+.btn-secondary,
+.btn-ghost {
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--accent) 82%, white);
+}
+
+.btn-dark {
+  background: #26251d;
+  color: #ffffff;
+}
+
+.btn-dark:hover {
+  background: color-mix(in srgb, #26251d 82%, white);
+}
+
+.dark .btn-dark {
+  background: #f2f1ec;
+  color: #14130e;
+}
+
+.btn-secondary {
+  background: var(--pill-bg);
+  color: var(--foreground);
+}
+
+.btn-secondary:hover {
+  background: var(--pill-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.btn-ghost:hover {
+  background: var(--pill-bg);
+  color: var(--hover-text);
+}
+
+.btn-primary:focus-visible,
+.btn-dark:focus-visible,
+.btn-secondary:focus-visible,
+.btn-ghost:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.link-muted {
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.link-muted:hover {
+  color: var(--hover-text);
+}
+
+.chip-active {
+  border-color: var(--foreground-strong);
+  color: var(--foreground-strong);
+}
+
+.chip-inactive {
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.chip-inactive:hover {
+  border-color: var(--hover-border);
+  color: var(--hover-text);
+}
+
+.themed-input::placeholder {
+  color: var(--accent-dim);
+}
+
+.themed-select {
+  background-color: var(--card-bg);
+  color: var(--foreground);
+}
+
+.themed-select option {
+  background-color: var(--card-bg);
+  color: var(--foreground);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* ── Sources strip: names scroll right to left ── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee {
+  animation: marquee 45s linear infinite;
+}
+
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+
+/* ── Dot illustrations ── */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+/* Dashes travelling along a path */
+@keyframes dash-flow {
+  to { stroke-dashoffset: -16; }
+}
+
+.flow-dash {
+  stroke-dasharray: 4 4;
+  animation: dash-flow 1.4s linear infinite;
+}
+
+/* A dot travelling down a connector */
+@keyframes travel {
+  0% { top: 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.travel-dot {
+  animation: travel 2.4s ease-in-out infinite;
+}
+
+/* ── Hero resume card (floating wireframe) ── */
+@keyframes resume-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.resume-float {
+  animation: resume-float 6s ease-in-out infinite;
+}
+
+.resume-shine {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, transparent 50%);
+}
+
+.dark .resume-shine {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
+}
+
+/* ── Feature card demos (all loop on the same 6s beat) ── */
+@keyframes type {
+  0% { width: 0; }
+  35%, 92% { width: 16ch; }
+  100% { width: 0; }
+}
+
+@keyframes caret {
+  50% { border-color: transparent; }
+}
+
+.type-line {
+  display: inline-block;
+  width: 16ch;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  border-right: 1.5px solid var(--accent);
+  animation: type 6s steps(16) infinite, caret 0.8s step-end infinite;
+}
+
+@keyframes row-pop {
+  0%, 38% { opacity: 0; transform: translateY(8px); }
+  48%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+
+.row-pop {
+  opacity: 0;
+  animation: row-pop 6s ease infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes hl-sweep {
+  0%, 20% { transform: scaleX(0); }
+  40%, 88% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+.hl-sweep {
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: hl-sweep 6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes bar-fill {
+  0%, 10% { transform: scaleX(0); }
+  55%, 90% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+.bar-fill {
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: bar-fill 6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes check-in {
+  0%, 50% { opacity: 0; transform: scale(0.6); }
+  60%, 90% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+.check-in {
+  opacity: 0;
+  animation: check-in 6s ease infinite;
+  animation-delay: var(--d, 0s);
+}
+
+/* Tick ruler (security section) */
+.ruler {
+  height: 14px;
+  background-image: repeating-linear-gradient(to right, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .type-line {
+    animation: none;
+    width: 16ch;
+  }
+
+  .row-pop,
+  .check-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hl-sweep,
+  .bar-fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .marquee,
+  .resume-float,
+  .twinkle,
+  .flow-dash,
+  .travel-dot {
+    animation: none;
+  }
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--foreground-strong);
+}
+
+@keyframes caret-fade {
+  50% { opacity: 0; }
+}
+
+.caret-blink {
+  animation: caret-fade 0.8s step-end infinite;
+}
